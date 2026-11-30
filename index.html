@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bees Bakery</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Bees Bakery</h1>
+<p class="tag">Homemade brownies, cookies, tiramisu, cheesecakes and more.</p>
+<a class="order" href="https://wa.me/353894890425?text=Hi!%20I%20would%20like%20to%20order%20from%20Bees%20Bakery.">Order on WhatsApp</a>
+<p class="how">To order, message me on WhatsApp with what you’d like and when you need it.</p>
+<a class="photos" href="gallery.html">See photos of my bakes</a>
+</header>
+
+<div id="menu"></div>
+
+<footer>
+<p>Don’t see your favourite? Ask me. I take requests for other cookie and cheesecake flavours.</p>
+<a class="order" href="https://wa.me/353894890425?text=Hi!%20I%20would%20like%20to%20order%20from%20Bees%20Bakery.">Order on WhatsApp</a>
+</footer>
+</main>
+
+<script>
+var ASK = "Ask for price";
+var menu = [
+ {t:"Brownies", items:[["Triple chocolate brownies","16 pieces","€24"]]},
+ {t:"Cookies", sub:"Boxes of 12", items:[
+  ["Chocolate chip","","€30"],["Kinder","","€30"],["Maltesers","","€30"],["Oreo","","€30"],["S’mores","","€30"],
+  ["Any other flavour","On request",ASK]]},
+ {t:"Tiramisu", items:[
+  ["Large tiramisu","","€30"],
+  ["Individual tiramisu box","8 × 10 cm, minimum order 4","€8 each"]]},
+ {t:"Cheesecakes", sub:"Full cakes in 9-inch or 7-inch", items:[
+  ["Lemon curd","","9-inch €27, 7-inch €15"],
+  ["Plain berry","","9-inch €27, 7-inch €15"],
+  ["Biscoff","","9-inch €30, 7-inch €20"],
+  ["Oreo","","9-inch €30, 7-inch €20"],
+  ["Kinder","","9-inch €30, 7-inch €20"],
+  ["Mango","","9-inch €30, 7-inch €20"],
+  ["Any other flavour","On request",ASK],
+  ["Mini cheesecake boxes","Minimum order 5","€5 each"]]},
+ {t:"Banana bread", items:[["Chocolate chip banana bread","1 loaf","€15"]]},
+ {t:"Cinnamon rolls", items:[["Box of 6","","€22"],["Box of 12","","€36"]]},
+ {t:"Chocolate covered strawberries", items:[["Strawberries","Minimum order 6","€2.50 each"]]}
+];
+
+function el(tag, cls, text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+var root=document.getElementById("menu");
+menu.forEach(function(s){
+  var sec=el("section");
+  sec.appendChild(el("h2","",s.t));
+  if(s.sub) sec.appendChild(el("p","sub",s.sub));
+  var ul=el("ul");
+  s.items.forEach(function(i){
+    var li=el("li"), n=el("span","name",i[0]);
+    if(i[1]) n.appendChild(el("small","",i[1]));
+    li.appendChild(n); li.appendChild(el("span","lead")); li.appendChild(el("span","price",i[2]));
+    ul.appendChild(li);
+  });
+  sec.appendChild(ul); root.appendChild(sec);
+});
+</script>
+</body>
+</html>

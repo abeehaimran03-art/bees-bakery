@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos | Bees Bakery</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+<header>
+<h1>Photos</h1>
+<p class="tag">A few things I’ve baked.</p>
+<a class="photos" href="index.html">Back to the menu</a>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+<a class="order" href="https://wa.me/353894890425?text=Hi!%20I%20would%20like%20to%20order%20from%20Bees%20Bakery.">Order on WhatsApp</a>
+</footer>
+</main>
+
+<script>
+// One line per photo: [file name inside the images folder, caption]
+var photos = [
+ ["images/brownies-2.jpg","Triple chocolate brownies"],
+ ["images/cookies-1.jpg","Maltesers cookies"],
+ ["images/tiramisu-1.jpg","Individual tiramisu boxes"],
+ ["images/lemon_cheesecake-1.jpg","Lemon curd cheesecake"],
+ ["images/brownies-1.jpg","Triple chocolate brownies"],
+ ["images/cookies-3.jpg","Kinder cookies"],
+ ["images/mini_lemon_cheesecakes-1.jpg","Mini lemon curd cheesecakes"],
+ ["images/cinnamon_rolls-2.jpg","Cinnamon rolls with icing"],
+ ["images/chocolate_strawbs-1.jpg","Chocolate covered strawberries"],
+ ["images/tiramisu-2.jpg","Tiramisu"],
+ ["images/mini_lemon_cheesecakes-2.jpg","Mini lemon curd cheesecakes"],
+ ["images/cinnamon_rolls-1.jpg","Cinnamon rolls"],
+ ["images/cupcakes-1.jpg","Custom cupcakes"]
+];
+var grid=document.getElementById("grid");
+photos.forEach(function(p){
+  var f=document.createElement("figure"), img=document.createElement("img"), c=document.createElement("figcaption");
+  img.src=p[0]; img.alt=p[1]; img.loading="lazy"; c.textContent=p[1];
+  f.appendChild(img); f.appendChild(c); grid.appendChild(f);
+});
+</script>
+</body>
+</html>

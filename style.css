@@ -1,0 +1,27 @@
+:root{--bg:#FFF5F6;--ink:#2B1A14;--muted:#7A5F5A;--accent:#B8194F;--line:#E6C3CB;--btn-ink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1C1214;--ink:#F7E9EA;--muted:#C4A3A8;--accent:#FF86A8;--line:#4A3438;--btn-ink:#1C1214;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+main.wide{max-width:56rem}
+h1,h2{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(3rem,13vw,5rem);font-weight:600;color:var(--accent);letter-spacing:-.01em}
+h2{font-size:1.7rem;font-weight:500;padding-bottom:.4rem;border-bottom:2px solid var(--line)}
+.tag{margin:.75rem 0 1.5rem;font-size:1.2rem;max-width:30ch}
+.order{display:inline-block;background:var(--accent);color:var(--btn-ink);font-weight:500;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px}
+.order:focus-visible,.photos:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.how{color:var(--muted);margin:1rem 0 0}
+.photos{display:inline-block;margin-top:.75rem;color:var(--accent);font-weight:500}
+section{margin-top:2.75rem}
+.sub{color:var(--muted);margin:.5rem 0 0;font-size:.95rem}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0}
+.name small{display:block;color:var(--muted);font-size:.875rem}
+.lead{flex:1 1 1rem;min-width:.75rem;border-bottom:2px dotted var(--line);transform:translateY(-.25rem)}
+.price{flex:0 0 auto;text-align:right;font-weight:500}
+@media (max-width:30rem){li{flex-wrap:wrap}.lead{display:none}.price{margin-left:auto}}
+footer{margin-top:3rem;padding-top:1.5rem;border-top:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem;margin-top:2rem}
+.grid figure{margin:0}
+.grid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:.75rem}
+.grid figcaption{margin-top:.4rem;color:var(--muted);font-size:.95rem}
